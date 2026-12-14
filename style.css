@@ -69,6 +69,9 @@
     --space-m: 1.5rem;
     --space-l: 2.5rem;
     --space-xl: 4rem;
+    --radius-s: 0.5rem;
+    --radius-m: 0.75rem;
+    --radius-round: 999px;
     --accent-hover: color-mix(in oklab, var(--color-accent) 82%, var(--color-text));
     --accent-active: color-mix(in oklab, var(--color-accent) 64%, var(--color-text));
     --shadow-card: 0 8px 24px color-mix(in oklab, var(--shadow-color) 14%, transparent);
