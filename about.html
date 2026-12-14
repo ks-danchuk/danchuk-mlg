@@ -10,20 +10,21 @@
     <meta property="og:title" content="О проекте – Выжить в спортзале">
     <meta property="og:description" content="О проекте «Выжить в спортзале»: кто стоит за его идеей, для кого мы его создали и зачем он нужен.">
     <meta property="og:image" content="assets/img/favicon.png">
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <header>
-      <a href="#content">Перейти к основному содержанию</a>
-      <nav aria-label="Основная навигация">
-        <ul>
-          <li><a href="index.html">Главная</a></li>
-          <li>
-            <a href="about.html" aria-current="page">О проекте</a>
-            <ul>
-              <li><a href="#about">О нас</a></li>
-              <li><a href="#for-whom">Для кого проект</a></li>
-              <li><a href="#why">Зачем нужен проект</a></li>
-              <li><a href="#feedback">Консультация с экспертом</a></li>
+      <a href="#content" class="visually-hidden">Перейти к основному содержанию</a>
+      <nav class="menu" aria-label="Основная навигация">
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="index.html">Главная</a></li>
+          <li class="menu__item">
+            <a class="menu__link" href="about.html" aria-current="page">О проекте</a>
+            <ul class="menu__list">
+              <li class="menu__item"><a class="menu__link" href="#about">О нас</a></li>
+              <li class="menu__item"><a class="menu__link" href="#for-whom">Для кого проект</a></li>
+              <li class="menu__item"><a class="menu__link" href="#why">Зачем нужен проект</a></li>
+              <li class="menu__item"><a class="menu__link" href="#feedback">Консультация с экспертом</a></li>
             </ul>
           </li>
         </ul>
@@ -37,7 +38,7 @@
                 <img src="assets/img/team.jpg" width="612" height="408" alt="Групповое фото членов команды проекта в спортзале">
                 <figcaption>Дружная команда «Выжить в спортзале»</figcaption>
             </figure>
-            <p><strong style="color: #2b7a40;">«Выжить в спортзале»</strong> – это небольшой проект о том, как перестать бояться фитнес-клуба и наконец-то начать туда ходить. За этой инициативой стоит команда энтузиастов, когда-то тоже боявшихся позвонить в ближайший спортзал и записаться на пробную тренировку. Сейчас среди нас есть:</p>
+            <p><strong>«Выжить в спортзале»</strong> – это небольшой проект о том, как перестать бояться фитнес-клуба и наконец-то начать туда ходить. За этой инициативой стоит команда энтузиастов, когда-то тоже боявшихся позвонить в ближайший спортзал и записаться на пробную тренировку. Сейчас среди нас есть:</p>
             <ul>
                 <li>профессиональные бодибилдеры и фитнес-модели;</li>
                 <li>фитнес-тренеры;</li>
@@ -46,7 +47,7 @@
             </ul>
             <p>Мы знаем об этой теме не понаслышке. Именно поэтому нам можно доверять.</p>
         </section>
-        
+
         <section id="for-whom">
             <h2>Для кого проект</h2>
             <p>Мы хотим помочь абсолютно всем, кто мечтает изменить свою жизнь к лучшему, но по какой-то причине боится приобрести абонемент в спортзал.</p>
@@ -120,7 +121,7 @@
             <p>Звучит довольно сложно, да? Но не переживайте – мы всегда рады помочь вам! Оставьте заявку на консультацию с экспертом, чтобы мы вместе выбрали зал и подготовились к первой тренировке.</p>
 
             <section id="feedback">
-                <h2 style="color: #2b7a40;">Консультация с экспертом</h2>
+                <h2>Консультация с экспертом</h2>
                 <form action="https://example.org/signup" method="post">
          
                     <p>
@@ -156,5 +157,6 @@
     <footer>
       <p><span aria-hidden="true">✉</span>Связаться с авторами проекта по оставшимся вопросам: <a href="mailto:info@gymsurvival.com">info@gymsurvival.com</a></p>
     </footer>
+    <a class="to-top" href="#content">Наверх</a>
   </body>
 </html>
