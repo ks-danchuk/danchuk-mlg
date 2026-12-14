@@ -45,12 +45,12 @@
     color-scheme: light dark;
     --color-bg: #fbfbfd;
     --color-text: #14161e;
-    --color-accent: #2b7a40;
-    --color-note-bg: #b5ffc8;
-    --color-note-text: #14161e;
-    --color-footer-bg: #1f3a29;
+    --color-accent: #1e7a45;
+    --color-note-bg: #c3f5d1;
+    --color-note-text: #10241a;
+    --color-footer-bg: #173d25;
     --color-footer-text: #e9f7ee;
-    --color-footer-link: #9ad7ae;
+    --color-footer-link: #a8e6bb;
     --color-field-bg: #ffffff;
     --color-field-border: #687080;
     --color-field-placeholder: #687080;
@@ -78,19 +78,117 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --color-bg: #14161e;
-      --color-text: #f3f5fe;
+      --color-bg: #111a15;
+      --color-text: #eef5f0;
       --color-accent: #7fd89a;
-      --color-note-bg: #24382c;
-      --color-note-text: #e9f7ee;
-      --color-footer-bg: #000000;
-      --color-footer-text: #f0f0f0;
+      --color-note-bg: #1f3327;
+      --color-note-text: #e6f4ea;
+      --color-footer-bg: #0a120d;
+      --color-footer-text: #e6f4ea;
       --color-footer-link: #7fd89a;
-      --color-field-bg: #2a2a2a;
-      --color-field-border: #888888;
-      --color-field-placeholder: #aaaaaa;
-      --color-error: #ff6b6b;
+      --color-field-bg: #1d2a22;
+      --color-field-border: #6f8578;
+      --color-field-placeholder: #9cb0a3;
+      --color-error: #ff7b7b;
       --shadow-color: #000000;
     }
+  }
+  
+    body {
+    font-family: var(--font-base);
+    font-size: var(--text-base);
+    line-height: var(--line-height-base);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    min-block-size: 100dvh;
+    display: grid;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    grid-template-rows: auto 1fr auto;
+    margin: 0;
+  }
+
+  header {
+    grid-area: header;
+  }
+
+  main {
+    grid-area: main;
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--space-s), 1fr)
+      [content-start] minmax(0, 64rem) [content-end]
+      minmax(var(--space-s), 1fr) [full-end];
+    padding-block: var(--space-l);
+  }
+
+  main > * {
+    grid-column: content;
+  }
+
+  .full-bleed {
+    grid-column: full;
+  }
+
+  footer {
+    grid-area: footer;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.25rem + 0.75vi, 2rem);
+    line-height: var(--line-height-heading);
+    color: var(--color-accent);
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: var(--line-height-heading);
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    line-height: var(--line-height-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    max-inline-size: 65ch;
+  }
+
+  :where(main, main section) > * + * {
+    margin-block-start: var(--space-m);
+  }
+
+  main a {
+    color: var(--color-accent);
+  }
+
+  main a:visited {
+    color: color-mix(in oklab, var(--color-accent) 55%, var(--color-text));
+  }
+
+  :where(ul, ol) {
+    padding-inline-start: 1.5em;
+  }
+
+  li:not(:last-child) {
+    margin-block-end: 0.25em;
+  }
+
+  :target {
+    outline: 2px dashed var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
