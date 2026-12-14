@@ -56,6 +56,8 @@
     --color-field-placeholder: #687080;
     --color-error: #d32f2f;
     --shadow-color: #14161e;
+    --color-caption-bg: rgba(0, 0, 0, 0.7);
+    --color-caption-text: #ffffff;
     --font-base: "Inter", Arial, sans-serif;
     --font-display: "Oswald", "Inter", Arial, sans-serif;
     --text-base: 1rem;
@@ -302,5 +304,160 @@
       justify-content: space-between;
       align-items: center;
     }
+  }
+
+  section {
+    display: flow-root;
+  }
+
+  .note {
+    border-radius: var(--radius-m);
+    padding: var(--space-s);
+    color: var(--color-note-text);
+    background-color: var(--color-note-bg);
+  }
+
+  .lead {
+    border-radius: 0 var(--radius-m) var(--radius-m) 0;
+    padding-inline-start: var(--space-m);
+    padding-block: var(--space-s);
+    border-inline-start: 4px solid var(--color-accent);
+  }
+
+  blockquote {
+    border-inline-start: 4px solid var(--color-accent);
+    padding-inline-start: var(--space-m);
+    padding-block: var(--space-s);
+    background-color: var(--color-note-bg);
+    border-radius: 0 var(--radius-m) var(--radius-m) 0;
+    color: var(--color-note-text);
+    font-style: italic;
+  }
+
+  blockquote p {
+    max-inline-size: none;
+  }
+
+  blockquote + p {
+    color: color-mix(in oklab, var(--color-text) 65%, transparent);
+    font-size: 0.9rem;
+  }
+
+  blockquote + p::before {
+    content: "— ";
+  }
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    align-items: center;
+    border-radius: var(--radius-m);
+    overflow: clip;
+    margin-block: var(--space-m);
+    box-shadow: var(--shadow-card);
+    position: relative;
+    inline-size: min(100%, 36rem);
+    margin-inline: auto;
+  }
+
+  figure img,
+  figure video {
+    inline-size: auto;
+    max-inline-size: 100%;
+    align-self: center;
+  }
+
+  figcaption {
+    inline-size: 100%;
+    margin-block-start: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    max-inline-size: none;
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    background-color: var(--color-caption-bg);
+    color: var(--color-caption-text);
+    padding: var(--space-s);
+    text-align: center;
+  }
+
+  table {
+    border-collapse: collapse;
+    inline-size: 100%;
+    min-inline-size: 40rem;
+  }
+
+  caption {
+    caption-side: top;
+    text-align: start;
+    font-weight: 700;
+    padding-block-end: var(--space-xs);
+  }
+
+  th,
+  td {
+    border: 1px solid var(--color-field-border);
+    padding: var(--space-xs) var(--space-s);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background-color: var(--color-bg);
+  }
+
+  thead th {
+    border-block-end: 2px solid var(--color-accent);
+  }
+  
+  .faq {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-l) var(--space-m);
+  }
+
+  .faq h2 {
+    grid-column: 1 / -1;
+  }
+
+  .faq details {
+    padding: var(--space-m);
+    background-color: var(--color-note-bg);
+    border-radius: var(--radius-m);
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+
+  .faq-card {
+    container-type: inline-size;
+    container-name: question-card;
+  }
+
+  .faq-card summary {
+    font-size: var(--text-base);
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  @container question-card (width >= 22rem) {
+    .faq-card summary {
+      font-size: var(--text-lg);
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+
+  details[open] > :not(summary) {
+    animation: reveal var(--dur-base) var(--ease-out);
   }
 }
