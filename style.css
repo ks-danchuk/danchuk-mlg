@@ -74,6 +74,7 @@
     --radius-s: 0.5rem;
     --radius-m: 0.75rem;
     --radius-round: 999px;
+    --field-size: 2.75rem;
     --accent-hover: color-mix(in oklab, var(--color-accent) 82%, var(--color-text));
     --accent-active: color-mix(in oklab, var(--color-accent) 64%, var(--color-text));
     --shadow-card: 0 8px 24px color-mix(in oklab, var(--shadow-color) 14%, transparent);
@@ -215,12 +216,12 @@
     gap: var(--space-s);
     padding-block: var(--space-s);
     padding-inline: var(--space-m);
-    background-color: var(--color-bg);
+    background-color: var(--color-accent);
+    color: var(--color-bg);
     border-end-start-radius: var(--radius-m);
     border-end-end-radius: var(--radius-m);
     box-shadow: var(--shadow-card);
   }
-
   .menu__list {
     display: flex;
     flex-wrap: wrap;
@@ -242,7 +243,7 @@
     padding-inline: var(--space-s);
     padding-block: var(--space-xs);
     border-radius: var(--radius-s);
-    color: var(--color-text);
+    color: var(--color-bg);
     text-decoration: none;
     transition: color var(--dur-fast) var(--ease-out),
                 background-color var(--dur-fast) var(--ease-out);
@@ -250,10 +251,9 @@
 
   .menu__link[aria-current="page"] {
     color: var(--color-accent);
+    background-color: var(--color-bg);
     font-weight: 700;
     text-decoration: underline;
-    background-color: var(--color-note-bg);
-    border-radius: var(--radius-s);
   }
 
   .visually-hidden {
@@ -456,5 +456,95 @@
 
   details[open] > :not(summary) {
     animation: reveal var(--dur-base) var(--ease-out);
+  }
+
+  form {
+    container-type: inline-size;
+    container-name: signup-form;
+  }
+
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin-block-end: var(--space-s);
+  }
+
+  .form-row label {
+    font-weight: 700;
+  }
+
+  select,
+  textarea,
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"] {
+    inline-size: 100%;
+    min-block-size: var(--field-size);
+    padding: var(--space-xs) var(--space-s);
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-s);
+    background-color: var(--color-field-bg);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: inherit;
+    transition: border-color var(--dur-fast) var(--ease-out),
+                background-color var(--dur-fast) var(--ease-out);
+  }
+
+  textarea {
+    min-block-size: 6rem;
+    resize: vertical;
+  }
+
+  select:focus-visible,
+  textarea:focus-visible,
+  input[type="text"]:focus-visible,
+  input[type="email"]:focus-visible,
+  input[type="tel"]:focus-visible {
+    outline: var(--ring-width) solid var(--color-accent);
+    outline-offset: var(--ring-offset);
+  }
+
+  select:user-invalid,
+  textarea:user-invalid,
+  input[type="text"]:user-invalid,
+  input[type="email"]:user-invalid,
+  input[type="tel"]:user-invalid {
+    border-color: var(--color-error);
+    border-width: 2px;
+  }
+
+  ::placeholder {
+    color: var(--color-field-placeholder);
+    opacity: 1;
+  }
+
+  @container signup-form (width >= 30rem) {
+    .form-row {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .form-row label {
+      flex: 0 0 30cqi;
+      margin-inline-end: var(--space-s);
+    }
+  }
+
+  button {
+    min-block-size: var(--field-size);
+    padding-inline: var(--space-m);
+    padding-block: var(--space-xs);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-s);
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out),
+                border-color var(--dur-fast) var(--ease-out);
   }
 }
