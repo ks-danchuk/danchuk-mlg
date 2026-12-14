@@ -75,6 +75,8 @@
     --radius-m: 0.75rem;
     --radius-round: 999px;
     --field-size: 2.75rem;
+    --control-size: 1.25em;
+    --control-mark: 0.6em;
     --accent-hover: color-mix(in oklab, var(--color-accent) 82%, var(--color-text));
     --accent-active: color-mix(in oklab, var(--color-accent) 64%, var(--color-text));
     --shadow-card: 0 8px 24px color-mix(in oklab, var(--shadow-color) 14%, transparent);
@@ -591,6 +593,71 @@
   textarea:disabled {
     border-color: color-mix(in oklab, var(--color-field-border) 45%, transparent);
     cursor: not-allowed;
+  }
+
+  .form-row--checkbox label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-block-size: var(--field-size);
+    cursor: pointer;
+    font-weight: 400;
+  }
+
+  input[type="checkbox"] {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-content: center;
+    inline-size: var(--control-size);
+    block-size: var(--control-size);
+    margin: 0;
+    padding: 2px;
+    border: 2px solid var(--color-field-border);
+    border-radius: var(--radius-s);
+    background-color: var(--color-field-bg);
+    transition: border-color var(--dur-fast) var(--ease-out),
+                background-color var(--dur-fast) var(--ease-out);
+  }
+
+  input[type="checkbox"]::before {
+    content: "";
+    inline-size: var(--control-mark);
+    block-size: var(--control-mark);
+    background-color: var(--color-bg);
+    clip-path: polygon(14% 44%, 0 60%, 40% 100%, 100% 18%, 86% 4%, 38% 70%);
+    scale: 0;
+    transition: scale var(--dur-fast) var(--ease-out);
+  }
+
+  input[type="checkbox"]:checked {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+  }
+
+  input[type="checkbox"]:checked::before {
+    scale: 1;
+  }
+
+  input[type="checkbox"]:focus-visible {
+    outline: var(--ring-width) solid var(--color-accent);
+    outline-offset: var(--ring-offset);
+  }
+
+  input[type="checkbox"]:disabled {
+    border-color: color-mix(in oklab, var(--color-field-border) 45%, transparent);
+    cursor: not-allowed;
+  }
+  
+  input[type="checkbox"]:user-invalid {
+    border-color: var(--color-error);
+    border-width: 2px;
+  }
+
+  @media (forced-colors: active) {
+    input[type="checkbox"] {
+      appearance: auto;
+    }
   }
 }
 
