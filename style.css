@@ -404,17 +404,14 @@
     vertical-align: top;
   }
 
-  th {
+  thead th {
     position: sticky;
     inset-block-start: 0;
     z-index: 2;
     background-color: var(--color-bg);
-  }
-
-  thead th {
     border-block-end: 2px solid var(--color-accent);
   }
-  
+
   .faq {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
