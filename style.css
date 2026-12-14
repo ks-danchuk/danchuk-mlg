@@ -41,6 +41,12 @@
 }
 
 @layer base {
+  html,
+  body {
+    max-inline-size: 100%;
+    overflow-x: clip;
+  }
+  
   :root {
     color-scheme: light dark;
     --color-bg: #fbfbfd;
@@ -266,6 +272,15 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
+  
+  main img {
+    block-size: auto;
+    max-inline-size: min(100%, 36rem);
+    max-block-size: 24rem;
+    object-fit: contain;
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-card);
+  }
 
   footer {
     border-start-start-radius: var(--radius-m);
@@ -412,6 +427,11 @@
     z-index: 2;
     background-color: var(--color-bg);
     border-block-end: 2px solid var(--color-accent);
+  }
+ 
+  .table-wrap {
+    overflow-x: auto;
+    max-inline-size: 100%;
   }
 
   .faq {
@@ -648,7 +668,7 @@
     border-color: color-mix(in oklab, var(--color-field-border) 45%, transparent);
     cursor: not-allowed;
   }
-  
+
   input[type="checkbox"]:user-invalid {
     border-color: var(--color-error);
     border-width: 2px;
