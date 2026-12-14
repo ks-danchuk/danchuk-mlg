@@ -75,8 +75,15 @@
     --accent-hover: color-mix(in oklab, var(--color-accent) 82%, var(--color-text));
     --accent-active: color-mix(in oklab, var(--color-accent) 64%, var(--color-text));
     --shadow-card: 0 8px 24px color-mix(in oklab, var(--shadow-color) 14%, transparent);
+    --state-off: color-mix(in oklab, var(--color-text) 50%, transparent);
+    --dur-fast: 120ms;
+    --dur-base: 200ms;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+    --ring-width: 2px;
+    --ring-offset: 2px;
     accent-color: var(--color-accent);
     caret-color: var(--color-accent);
+    scroll-behavior: smooth;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -96,8 +103,8 @@
       --shadow-color: #000000;
     }
   }
-  
-    body {
+
+  body {
     font-family: var(--font-base);
     font-size: var(--text-base);
     line-height: var(--line-height-base);
@@ -171,6 +178,8 @@
 
   main a {
     color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
 
   main a:visited {
@@ -186,12 +195,112 @@
   }
 
   :target {
-    outline: 2px dashed var(--color-accent);
-    outline-offset: 2px;
+    border-inline-start: 3px dashed var(--color-accent);
+    padding-inline-start: var(--space-m);
   }
 
   :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: var(--ring-width) solid var(--color-accent);
+    outline-offset: var(--ring-offset);
+  }
+}
+
+@layer components {
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-s);
+    padding-block: var(--space-s);
+    padding-inline: var(--space-m);
+    background-color: var(--color-bg);
+    border-end-start-radius: var(--radius-m);
+    border-end-end-radius: var(--radius-m);
+    box-shadow: var(--shadow-card);
+  }
+
+  .menu__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-s);
+    list-style: none;
+    padding-inline-start: 0;
+    margin-block: 0;
+  }
+
+  .menu__item {
+    margin: 0;
+  }
+
+  .menu__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-s);
+    padding-block: var(--space-xs);
+    border-radius: var(--radius-s);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out),
+                background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .menu__link[aria-current="page"] {
+    color: var(--color-accent);
+    font-weight: 700;
+    text-decoration: underline;
+    background-color: var(--color-note-bg);
+    border-radius: var(--radius-s);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  footer {
+    border-start-start-radius: var(--radius-m);
+    border-start-end-radius: var(--radius-m);
+    box-shadow: var(--shadow-card);
+    padding-block: var(--space-m);
+    padding-inline: var(--space-m);
+    background-color: var(--color-footer-bg);
+    color: var(--color-footer-text);
+    font-size: 0.875rem;
+  }
+
+  footer a {
+    color: var(--color-footer-link);
+  }
+
+  .to-top {
+    position: fixed;
+    inset-block-end: var(--space-m);
+    inset-inline-end: var(--space-m);
+    z-index: 100;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xs);
+    border-radius: var(--radius-round);
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    text-decoration: none;
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (min-width: 48rem) {
+    header {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
   }
 }
