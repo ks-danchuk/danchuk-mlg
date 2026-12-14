@@ -46,7 +46,7 @@
     max-inline-size: 100%;
     overflow-x: clip;
   }
-  
+
   :root {
     color-scheme: light dark;
     --color-bg: #fbfbfd;
@@ -59,7 +59,7 @@
     --color-footer-link: #a8e6bb;
     --color-field-bg: #ffffff;
     --color-field-border: #687080;
-    --color-field-placeholder: #687080;
+    --color-field-placeholder: #5a6270;
     --color-error: #d32f2f;
     --shadow-color: #14161e;
     --color-caption-bg: rgba(0, 0, 0, 0.7);
@@ -356,7 +356,7 @@
   }
 
   blockquote + p {
-    color: color-mix(in oklab, var(--color-text) 65%, transparent);
+    color: color-mix(in oklab, var(--color-text) 75%, var(--color-bg));
     font-size: 0.9rem;
   }
 
